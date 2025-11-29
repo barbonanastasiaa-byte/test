@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моє Портфоліо</title>
+
+<style>
+/* ------------------- ФОН + БАЗА ------------------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #c7e9ff, #d6f3ff, #bde4ff); /* голубий фон */
+  overflow-x: hidden;
+}
+
+/* ------------------- ІМ’Я ------------------- */
+header {
+  text-align: center;
+  margin-top: 50px; /* більше відступу зверху */
+}
+
+.name {
+  font-size: 42px;
+  font-weight: 700;
+  color: #005b9a;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+/* ------------------- БЛОК ПРО МЕНЕ ------------------- */
+section {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px; /* більше простору між блоками */
+}
+
+#about p {
+  font-size: 20px;
+  line-height: 1.7;
+  color: #003e63;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 25px;
+  backdrop-filter: blur(6px);
+  border-radius: 15px;
+  width: 85%;
+  margin: auto;
+  box-shadow: 0 0 20px rgba(160, 200, 255, 0.6);
+}
+
+/* ------------------- ЗАГОЛОВКИ ------------------- */
+h2 {
+  color: #005b9a;
+  margin-bottom: 18px;
+  font-size: 26px;
+}
+
+/* ------------------- ФОТОГАЛЕРЕЯ ------------------- */
+.photo-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 20px; /* більше відступу зверху */
+}
+
+.photo-gallery img {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 25px;
+  box-shadow: 0 0 20px rgba(0, 90, 150, 0.3);
+  border: 3px solid white;
+}
+
+/* ------------------- КНОПКИ ------------------- */
+#buttons button {
+  padding: 14px 30px;
+  font-size: 20px;
+  border: none;
+  background: #6ec7ff;
+  color: white;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: .3s;
+  margin: 12px;
+  box-shadow: 0 4px 12px rgba(0, 120, 200, 0.45);
+}
+
+#buttons button:hover {
+  background: #50baff;
+  transform: scale(1.06);
+}
+
+/* ------------------- ФУТЕР ------------------- */
+footer {
+  text-align: center;
+  margin-top: 60px;
+  padding: 15px;
+  color: #004b75;
+  font-size: 17px;
+}
+
+/* ------------------- ПАДАЮЧІ КВІТИ ------------------- */
+#flowers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flower {
+  position: absolute;
+  opacity: 0.85;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-50px) rotate(0deg) scale(var(--s,1)); }
+  100% { transform: translateY(110vh) rotate(360deg) scale(var(--s,1)); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ПАДАЮЧІ КВІТИ -->
+<div id="flowers"></div>
+
+<!-- ІМ'Я -->
+<header>
+  <h1 class="name">Мене звати Настя</h1>
+  <p class="subtitle">Ласкаво просимо до мого портфоліо</p>
+</header>
+
+<!-- ПРО МЕНЕ -->
+<section id="about">
+  <p class="subtitle">Про мене:</p>
+  <p>
+    Про мене: Мене звати Настя, мені 12 років. Я вже 7 років займаюся 
+    гімнастикою — це моє головне хобі, яке робить мене сильною. 
+    Також я люблю малювати і цікавлюся IT, бо мені подобається створювати 
+    щось нове та дізнаватися про технології. У мене вдома живе справжня маленька «команда»
+    улюбленців: три кішки, один кіт і дві собаки. Вони завжди поруч і дарують мені 
+    багато радості. 
+  </p>
+</section>
+
+<!-- ФОТО -->
+<section id="photos">
+  <h2>Мої фотографії</h2>
+  <div class="photo-gallery">
+    <img src="4996c0f4-ff32-4735-a689-8b10bb557897.jfif" alt="Фото 1">
+    <img src="ae431682-a767-4f6a-9e1d-add4e10357ce.jfif" alt="Фото 2">
+    <img src="bb3a9de8-d633-4dbf-a981-c93aa9290194.jfif" alt="Фото 3">
+  </div>
+</section>
+
+<!-- КНОПКИ -->
+<section id="buttons">
+  <h2>Мої роботи</h2>
+  <button onclick="location.href='emoji1.html'">Емоції</button>
+  <button onclick="location.href='js5.html'">Кольори</button>
+  <button onclick="location.href='js6.html'">Квадратики</button>
+  <button onclick="location.href='js45.html'">Шахівниця</button>
+  <button onclick="location.href='js11.html'">Цифри</button>
+  <button onclick="location.href='js12.html'">Hello</button>
+  <button onclick="location.href='js13.html'">Квадрати</button>
+  <button onclick="location.href='js34.html'">Метелик</button>
+  <button onclick="location.href='js36.html'">Хомяк</button>
+  <button onclick="location.href='js81.html'">Круги</button>
+</section>
+
+<!-- ФУТЕР -->
+<footer>
+  <p>&copy; 2025 Всі права захищено.</p>
+</footer>
+
+<!-- ------------------- JS КВІТОЧКИ ------------------- -->
+<script>
+const flowersContainer = document.getElementById('flowers');
+const flowerCount = 25;
+
+for (let i = 0; i < flowerCount; i++) {
+  const fl = document.createElement('div');
+  fl.className = 'flower';
+
+  fl.innerHTML = `
+    <svg width="40" height="40" viewBox="0 0 64 64">
+      <path fill="#ff92d4" d="M32 12c4 9 12 9 16 8-2 4-2 12 6 16-8 4-8 12-6 16-4-1-12-1-16 8-4-9-12-9-16-8 2-4 2-12-6-16 8-4 8-12 6-16 4 1 12 1 16-8z"/>
+    </svg>
+  `;
+
+  fl.style.left = Math.random() * 100 + "vw";
+  fl.style.top = "-50px";
+  fl.style.animation = `fall ${5 + Math.random() * 6}s linear infinite`;
+  fl.style.setProperty("--s", 0.5 + Math.random() * 1.1);
+
+  flowersContainer.appendChild(fl);
+}
+</script>
+
+</body>
+</html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моє Портфоліо</title>
+
+<!-- Підключаємо гарний шрифт з Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #c7e9ff, #d6f3ff, #bde4ff);
+  overflow-x: hidden;
+}
+
+/* ІМ’Я - стильний почерк */
+header .name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 48px;
+  font-weight: 700;
+  color: #005b9a;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+/* Заголовки секцій */
+h2 {
+  font-family: 'Pacifico', cursive;
+  color: #005b9a;
+  margin-bottom: 18px;
+  font-size: 28px;
+}
+
+/* Текст в абзацах */
+#about p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #003e63;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 25px;
+  backdrop-filter: blur(6px);
+  border-radius: 15px;
+  width: 85%;
+  margin: auto;
+  box-shadow: 0 0 20px rgba(160, 200, 255, 0.6);
+}
+</style>
+</head>
+
+  
+  

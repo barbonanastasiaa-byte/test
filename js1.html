@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Випадковий колір</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      transition: background-color 0.4s ease;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .btn-container {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #changeColorBtn {
+      padding: 16px 40px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      outline: none;
+    }
+
+    #changeColorBtn:hover {
+      transform: scale(1.5);
+      background: linear-gradient(135deg, #fff, #ba7077);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    #changeColorBtn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+<div class="btn-container">
+  <button id="changeColorBtn">🎨 Змінити колір</button>
+</div>
+
+<script>
+  const colors = [
+    "#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#FF00FF",
+    "#00FFFF", "#800000", "#808000", "#008000", "#800080",
+    "#008080", "#000080", "#FFA500", "#A52A2A", "#DEB887",
+    "#5F9EA0", "#7FFF00", "#D2691E", "#FF7F50", "#6495ED",
+    "#DC143C", "#00CED1", "#ADFF2F", "#FFD700", "#4B0082"
+  ];
+
+  function changeBackground() {
+    const randomIndex = Math.floor(Math.random() * colors.length);
+    const selectedColor = colors[randomIndex];
+    document.body.style.backgroundColor = selectedColor;
+  }
+
+  document.getElementById("changeColorBtn").addEventListener("click", changeBackground);
+
+  // Встановити стартовий колір при завантаженні
+  changeBackground();
+</script>
+
+</body>
+</html>

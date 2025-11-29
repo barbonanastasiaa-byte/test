@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анімація руху по колу трикутника</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        #canvas {
+            background-color: #eee;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        const width = canvas.width;
+        const height = canvas.height;
+        const radius = width / 3;
+        const centerX = width / 2;
+        const centerY = height / 2;
+
+        let angle = 0;
+
+        function drawTriangle() {
+            ctx.clearRect(0, 0, width, height);
+
+            ctx.beginPath();
+            ctx.moveTo(centerX + radius * Math.cos(angle), centerY + radius * Math.sin(angle));
+            ctx.lineTo(centerX + radius * Math.cos(angle + 2 * Math.PI / 3), centerY + radius * Math.sin(angle + 2 * Math.PI / 3));
+            ctx.lineTo(centerX + radius * Math.cos(angle + 4 * Math.PI / 3), centerY + radius * Math.sin(angle + 4 * Math.PI / 3));
+            ctx.closePath();
+
+            ctx.fillStyle = '#f00';
+            ctx.fill();
+        }
+
+        function animate() {
+            angle += 0.02;
+
+            drawTriangle();
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+
+
+</body></html>

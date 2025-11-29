@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas і Анімація</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden; /* Забезпечує, що canvas розташовано на весь екран */
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myCanvas" width="800" height="600"></canvas>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const canvas = document.getElementById('myCanvas');
+      const ctx = canvas.getContext('2d');
+      const circles = [];
+
+      function drawCircle(x, y, radius, color) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.closePath();
+      }
+
+      function update() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (const circle of circles) {
+          drawCircle(circle.x, circle.y, circle.radius, circle.color);
+          circle.x += circle.speedX;
+          circle.y += circle.speedY;
+
+          // Перевірка, чи круг вийшов за межі canvas, і зміна напрямку
+          if (circle.x - circle.radius < 0 || circle.x + circle.radius > canvas.width) {
+            circle.speedX = -circle.speedX;
+          }
+
+          if (circle.y - circle.radius < 0 || circle.y + circle.radius > canvas.height) {
+            circle.speedY = -circle.speedY;
+          }
+        }
+      }
+
+      function createRandomCircle() {
+        const radius = Math.random() * 30 + 10;
+        const x = Math.random() * (canvas.width - 2 * radius) + radius;
+        const y = Math.random() * (canvas.height - 2 * radius) + radius;
+        const speedX = (Math.random() - 0.5) * 4; // Випадкова швидкість по X
+        const speedY = (Math.random() - 0.5) * 4; // Випадкова швидкість по Y
+        const color = `rgb(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255})`;
+
+        circles.push({ x, y, radius, speedX, speedY, color });
+      }
+
+      // Створюємо початкові круги
+      for (let i = 0; i < 5; i++) {
+        createRandomCircle();
+      }
+
+      // Встановлюємо інтервал для оновлення і анімації
+      setInterval(function() {
+        createRandomCircle();
+        update();
+      }, 30);
+    });
+  </script>
+
+
+</body></html>

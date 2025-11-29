@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Собака 🐕</title>
+  <style>
+    body {
+      background: #cceeff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    canvas {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myCanvas" width="700" height="500"></canvas>
+
+  <script>
+    const ctx = document.getElementById("myCanvas").getContext("2d");
+
+    // --- ТІЛО ---
+    ctx.beginPath();
+    ctx.ellipse(350, 300, 120, 80, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#d2a679";
+    ctx.fill();
+
+    // --- ГОЛОВА ---
+    ctx.beginPath();
+    ctx.arc(500, 270, 50, 0, Math.PI * 2);
+    ctx.fillStyle = "#d2a679";
+    ctx.fill();
+
+    // --- ВУШКИ (стоячі, еліпси) ---
+    function ear(x, y, rotation) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 15, 35, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#b97850";
+      ctx.fill();
+      ctx.restore();
+    }
+    ear(480, 230, -0.3); // ліве вухо
+    ear(520, 230, 0.3);  // праве вухо
+
+    // --- ОЧІ ---
+    function eye(x, y) {
+      ctx.beginPath();
+      ctx.arc(x, y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = "#000";
+      ctx.fill();
+    }
+    eye(485, 265);
+    eye(515, 265);
+
+    // --- НІС ---
+    ctx.beginPath();
+    ctx.arc(500, 285, 8, 0, Math.PI * 2);
+    ctx.fillStyle = "#000";
+    ctx.fill();
+
+    // --- РОТИК ---
+    ctx.beginPath();
+    ctx.moveTo(500, 293);
+    ctx.lineTo(490, 300);
+    ctx.moveTo(500, 293);
+    ctx.lineTo(510, 300);
+    ctx.strokeStyle = "#000";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // --- ЛАПИ ---
+    function paw(x, y) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, 20, 10, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#d2a679";
+      ctx.fill();
+    }
+    paw(300, 380); // задня ліва
+    paw(400, 380); // задня права
+    paw(320, 250); // передня ліва
+    paw(470, 250); // передня права
+
+    // --- ХВОСТ ---
+    ctx.beginPath();
+    ctx.moveTo(250, 280);
+    ctx.quadraticCurveTo(180, 250, 230, 220);
+    ctx.lineWidth = 20;
+    ctx.strokeStyle = "#d2a679";
+    ctx.stroke();
+
+    // --- БЛИК НА ГОЛОВІ ---
+    ctx.globalAlpha = 0.15;
+    ctx.beginPath();
+    ctx.arc(490, 260, 30, 0, Math.PI * 2);
+    ctx.fillStyle = "white";
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  </script>
+</body>
+</html>

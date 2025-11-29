@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Рожево-чорна кнопка</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      transition: background-color 0.4s ease;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000; /* чорний фон */
+      overflow: hidden;
+    }
+
+    .btn-container {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #changeColorBtn {
+      padding: 16px 40px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ff69b4,
+        #ff69b4 10px,
+        #000000 10px,
+        #000000 20px
+      );
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+      backdrop-filter: blur(6px);
+      transition: all 0.3s ease;
+      outline: none;
+      background-size: 200% 200%;
+      animation: stripesMove 3s linear infinite;
+    }
+
+    #changeColorBtn:hover {
+      transform: scale(1.5);
+      box-shadow: 0 12px 30px rgba(255, 105, 180, 0.6);
+    }
+
+    #changeColorBtn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes stripesMove {
+      0% {
+        background-position: 0 0;
+      }
+      100% {
+        background-position: 100px 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="btn-container">
+  <button id="changeColorBtn">🎀 Змінити колір</button>
+</div>
+
+<script>
+  const colors = [
+    "#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#FF00FF",
+    "#00FFFF", "#800000", "#808000", "#008000", "#800080",
+    "#008080", "#000080", "#FFA500", "#A52A2A", "#DEB887",
+    "#5F9EA0", "#7FFF00", "#D2691E", "#FF7F50", "#6495ED",
+    "#DC143C", "#00CED1", "#ADFF2F", "#FFD700", "#4B0082"
+  ];
+
+  function changeBackground() {
+    const randomIndex = Math.floor(Math.random() * colors.length);
+    const selectedColor = colors[randomIndex];
+    document.body.style.backgroundColor = selectedColor;
+  }
+
+  document.getElementById("changeColorBtn").addEventListener("click", changeBackground);
+
+  // Стартовий колір
+  changeBackground();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Анімація</title>
+  </head>
+  <body>
+    <canvas id="animationCanvas" width="400" height="400" style="border: 1px solid #000"></canvas>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Отримання canvas та контексту для малювання
+        let canvas = document.getElementById("animationCanvas");
+        let ctx = canvas.getContext("2d");
+
+        // Функція для випадкового вибору кольору
+        function getRandomColor() {
+          let letters = "0123456789ABCDEF";
+          let color = "#";
+          for (let i = 0; i < 6; i++) {
+            color += letters[Math.floor(Math.random() * 16)];
+          }
+          return color;
+        }
+
+        // Функція для малювання кола
+        function drawCircle(x, y, radius, color) {
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, 2 * Math.PI);
+          ctx.fillStyle = color;
+          ctx.fill();
+          ctx.stroke();
+          ctx.closePath();
+        }
+
+        // Анімація руху
+        function animate() {
+          // Очищення canvas
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Генерація нових координат та кольору
+          let x = Math.random() * canvas.width;
+          let y = Math.random() * canvas.height;
+          let radius = 20;
+          let color = getRandomColor();
+
+          // Малювання кола
+          drawCircle(x, y, radius, color);
+        }
+
+        // Встановлення інтервалу для анімації
+        setInterval(animate, 1000); // 1000 мілісекунд (1 секунда)
+      });
+    </script>
+  
+
+</body></html>

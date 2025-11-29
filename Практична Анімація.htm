@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична Анімація</title>
+</head>
+<body>
+    <label for="circleCount">Кількість кіл:</label>
+    <input type="number" id="circleCount" value="30">
+    <button onclick="startAnimation()">Почати!</button>
+
+    <canvas id="myCanvas" width="800" height="600"></canvas>
+
+    <script>
+        let canvas = document.getElementById("myCanvas");
+        let ctx = canvas.getContext("2d");
+        let animationInterval;
+
+        function drawCircle(x, y, radius, color) {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, 2 * Math.PI);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.closePath();
+        }
+
+        function getRandomColor() {
+            let letters = "0123456789ABCDEF";
+            let color = "#";
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function startAnimation() {
+            clearInterval(animationInterval);
+
+            let circleCount = parseInt(document.getElementById("circleCount").value, 10);
+
+            let circles = [];
+
+            for (let i = 0; i < circleCount; i++) {
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height;
+                let radius = Math.random() * 50 + 10;
+                let color = getRandomColor();
+                circles.push({ x, y, radius, color });
+            }
+
+            animationInterval = setInterval(() => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < circles.length; i++) {
+                    let circle = circles[i];
+                    drawCircle(circle.x, circle.y, circle.radius, circle.color);
+
+                    circle.x += 5;
+
+                    if (circle.x > canvas.width) {
+                        circle.x = 0;
+                    }
+                }
+            }, 24);
+        }
+    </script>
+
+</body></html>

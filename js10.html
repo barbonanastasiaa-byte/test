@@ -1,0 +1,50 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<!-- Шрифт --> 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet"> 
+ 
+<style> 
+  body { 
+    background-color: #b8ffe3; /* м’ятний фон */ 
+  } 
+ 
+  #demo { 
+    font-family: 'Poppins', sans-serif; 
+    font-size: 2.5rem; 
+    color: #003cff; /* яскраво-синій текст */ 
+    margin-top: 20px; 
+  } 
+ 
+  h1 { 
+    font-family: 'Poppins', sans-serif; 
+    color: #003cff; 
+  } 
+</style> 
+</head> 
+ 
+<body> 
+ 
+<h1>Лічильник до 100</h1> 
+<p id="demo"></p> 
+ 
+<script> 
+let number = 1; 
+const element = document.getElementById("demo"); 
+ 
+// інтервал працює швидше (кожні 0.1 секунди) 
+let intervalId = setInterval(function() { 
+ 
+    element.innerHTML += number + " "; 
+ 
+    if (number === 100) { 
+        clearInterval(intervalId); // стоп на 100 
+    } 
+ 
+    number++; 
+ 
+}, 100); // 100ms = 0.1 секунди 
+</script> 
+ 
+</body> 
+</html>

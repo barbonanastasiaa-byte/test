@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Красиві квадрати</title>
+  <style>
+    body {
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    canvas {
+      border: 5px solid lime;
+      border-radius: 15px;
+      box-shadow: 0 0 15px lime;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myCanvas" width="700" height="300"></canvas>
+  <script>
+    const canvas = document.getElementById("myCanvas");
+    const cxt = canvas.getContext("2d");
+    function drawPrettyRect(x, y, width, height, fillColor, strokeColor, lineWidth, dash, shadowColor) {
+      cxt.beginPath();
+      const radius = 15;
+      cxt.moveTo(x + radius, y);
+      cxt.lineTo(x + width - radius, y);
+      cxt.quadraticCurveTo(x + width, y, x + width, y + radius);
+      cxt.lineTo(x + width, y + height - radius);
+      cxt.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      cxt.lineTo(x + radius, y + height);
+      cxt.quadraticCurveTo(x, y + height, x, y + height - radius);
+      cxt.lineTo(x, y + radius);
+      cxt.quadraticCurveTo(x, y, x + radius, y);
+      cxt.closePath();
+      cxt.shadowColor = shadowColor;
+      cxt.shadowBlur = 15;
+      cxt.shadowOffsetX = 5;
+      cxt.shadowOffsetY = 5;
+      cxt.fillStyle = fillColor;
+      cxt.fill();
+      cxt.setLineDash(dash);
+      cxt.lineWidth = lineWidth;
+      cxt.strokeStyle = strokeColor;
+      cxt.stroke();
+      cxt.shadowColor = "transparent";
+    }
+    drawPrettyRect(30, 40, 100, 100, "#ff4d4d", "#b30000", 4, [10, 5], "rgba(255,0,0,0.5)");
+    drawPrettyRect(160, 60, 120, 90, "#4d88ff", "#0033cc", 3, [5, 5], "rgba(0,0,255,0.5)");
+    drawPrettyRect(310, 80, 90, 110, "#66ff66", "#009933", 6, [2, 4], "rgba(0,255,0,0.5)");
+    drawPrettyRect(430, 50, 130, 70, "#cc99ff", "#6600cc", 2, [15, 5], "rgba(153,0,255,0.4)");
+    drawPrettyRect(580, 100, 80, 80, "#ffff66", "#999900", 5, [3, 3], "rgba(255,255,0,0.5)");
+  </script>
+</body>
+</html>

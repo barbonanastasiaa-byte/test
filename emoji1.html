@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Emoji Pyramid</title>
+<style>
+  body {
+    background-color: lightblue;
+    font-family: monospace;
+    text-align: center;
+    padding: 20px;
+  }
+  p {
+    font-size: 50px;
+    background-color: black;
+    color: yellow;
+    padding: 10px;
+  }
+  input, button {
+    font-size: 20px;
+    padding: 10px;
+    margin: 10px;
+  }
+  #emojiOutput {
+    white-space: pre;
+    font-size: 30px;
+    line-height: 1.2;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<p>Emoji Pyramid</p>
+
+<label for="emojiCount">Кількість емодзі (1‑1000):</label>
+<input type="number" id="emojiCount" min="1" max="1000" value="50">
+<button onclick="generateEmojiTriangle()">Згенерувати трикутник</button>
+
+<div id="emojiOutput"></div>
+
+<script>
+const emojis = [
+  "😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇",
+  "🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯",
+  "🍎","🍌","🍓","🍇","🍉","🍒","🥝","🥑","🍍","🥭",
+  "🚗","🚕","🚙","🚌","🚎","🏎️","🚓","🚑","🚒","🚐"
+];
+
+function getRandomEmoji() {
+  return emojis[Math.floor(Math.random() * emojis.length)];
+}
+
+function generateEmojiTriangle() {
+  const totalEmojis = parseInt(document.getElementById('emojiCount').value);
+  if (isNaN(totalEmojis) || totalEmojis < 1) {
+    document.getElementById('emojiOutput').textContent = '';
+    return;
+  }
+
+  // Максимальний повний ряд для трикутника: 1 + 3 + 5 + ... + (2r-1) ≤ totalEmojis
+  let maxRows = 0;
+  while ((maxRows + 1) ** 2 <= totalEmojis) maxRows++;
+
+  let used = 0;
+  let output = '';
+
+  for (let row = 1; row <= maxRows; row++) {
+    const countInRow = 2 * row - 1;
+    const spaces = ' '.repeat(maxRows - row);
+    let line = spaces;
+
+    for (let i = 0; i < countInRow; i++) {
+      line += getRandomEmoji();
+      used++;
+    }
+    output += line + '\n';
+  }
+
+  // Додатковий неповний рядок, якщо залишилися емодзі
+  const leftover = totalEmojis - used;
+  if (leftover > 0) {
+    const spaces = ' '.repeat(maxRows - maxRows);
+    let line = spaces;
+    for (let i = 0; i < leftover; i++) line += getRandomEmoji();
+    output += line + '\n';
+  }
+
+  document.getElementById('emojiOutput').textContent = output;
+}
+</script>
+
+</body>
+</html>

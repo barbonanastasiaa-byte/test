@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        canvas {
+            border: 1px solid #000;
+        }
+    </style>
+    <title>Анімація зображень на Canvas</title>
+</head>
+<body>
+    <canvas id="myCanvas" width="500" height="500"></canvas>
+
+    <script>
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Функція для малювання кола
+        function drawCircle(x, y, radius, color) {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, 2 * Math.PI);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        // Функція для анімації руху
+        function animate() {
+            // Очищаємо canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Малюємо коло випадкового кольору та розташування
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const radius = 30;
+            const color = `rgb(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255})`;
+            drawCircle(x, y, radius, color);
+        }
+
+        // Встановлюємо інтервал для анімації кожні 1000 мілісекунд (1 секунда)
+        setInterval(animate, 500);
+    </script>
+
+</body></html>

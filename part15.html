@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    canvas {
+      border: 1px solid #000;
+    }
+  </style>
+  <title>Анімація по колу</title>
+</head>
+<body>
+  <canvas id="myCanvas" width="500" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    const image = new Image();
+    image.src = 'Bill.png';
+
+    let angle = 0;
+    const radius = 100;
+    const speed = 0.2; 
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const x = canvas.width / 2 + radius * Math.cos(angle);
+      const y = canvas.height / 2 + radius * Math.sin(angle);
+
+      ctx.drawImage(image, x - image.width / 2, y - image.height / 2, image.width, image.height);
+
+      angle += speed;
+
+      requestAnimationFrame(draw);
+    }
+
+    image.onload = draw;
+  </script>
+</body>
+</html>

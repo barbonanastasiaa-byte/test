@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анімація руху кола на Canvas</title>
+    <style>
+        canvas {
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="myCanvas" width="500" height="500"></canvas>
+
+    <script>
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+
+        class Circle {
+            constructor(x, y, radius, color) {
+                this.x = x;
+                this.y = y;
+                this.radius = radius;
+                this.color = color;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, 2 * Math.PI);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.closePath();
+            }
+
+            update() {
+                // Змінюємо координати для анімації руху
+                this.x += 2;
+                this.y += 1;
+
+                // Перевіряємо, чи вийшли за межі canvas, і змінюємо напрямок
+                if (this.x + this.radius > canvas.width || this.x - this.radius < 0) {
+                    this.x = canvas.width - this.x;
+                }
+                if (this.y + this.radius > canvas.height || this.y - this.radius < 0) {
+                    this.y = canvas.height - this.y;
+                }
+            }
+        }
+
+        const circles = [
+            new Circle(50, 50, 30, 'red'),
+            new Circle(150, 150, 40, 'green'),
+            new Circle(250, 100, 25, 'blue')
+        ];
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // Очистка canvas
+
+            circles.forEach(circle => {
+                circle.draw();
+                circle.update();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+
+
+</body></html>

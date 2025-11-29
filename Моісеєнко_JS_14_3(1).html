@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+   
+  </style>
+  <title></title>
+</head>
+<body>
+  <canvas id="myCanvas" width="800" height="800" style="border:5px solid rgb(12, 15, 207);"></canvas>
+
+  <script>
+    let userGuess = 1;
+
+    function Random(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    function drawCircle(cxt, x, y, radius) {
+        const colorCxt = `#0cc3c5`;
+        cxt.fillStyle = colorCxt;
+        cxt.beginPath();
+        cxt.arc(x, y, radius, 0, 2 * Math.PI);
+        cxt.closePath();
+        cxt.fill();
+    }
+
+    let canvas = document.getElementById('myCanvas');
+    let cxt = canvas.getContext('2d');
+
+    let centerX = canvas.width / 2;
+    let centerY = canvas.height / 2;
+    let radius = 200;
+    let angle = 0;
+
+    setInterval(() => {
+        cxt.clearRect(0, 0, canvas.width, canvas.height);
+
+        let x = centerX + Math.cos(angle) * radius;
+        let y = centerY + Math.sin(angle) * radius;
+
+        angle += 0.05;
+
+        drawCircle(cxt, x, y, 40);
+    }, 10); 
+</script>
+
+
+
+
+
+</body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html> 
+<html lang="uk"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Дуга сильніше вигнута уверх</title> 
+</head> 
+<body> 
+    <canvas id="myCanvas" width="700" height="700" style="border:1px solid #d3d3d3;"></canvas> 
+ 
+    <script> 
+        let c = document.getElementById("myCanvas"); 
+        let context = c.getContext("2d"); 
+ 
+        context.beginPath(); 
+        context.moveTo(188, 150); 
+        // Підняли контрольну точку вище (y = -80) 
+        context.quadraticCurveTo(288, -80, 388, 150); 
+        context.lineWidth = 10; 
+        context.strokeStyle = "black"; 
+        context.stroke(); 
+    </script> 
+</body> 
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    canvas {
+      border: 1px solid #000;
+    }
+  </style>
+  <title>Анімація кругів</title>
+</head>
+<body>
+  <label for="circleCount">Кількість кругів:</label>
+  <input type="number" id="circleCount" min="1" value="5">
+  <label for="circleSpeed">Швидкість кругів:</label>
+  <input type="number" id="circleSpeed" step="0.1" value="0.1">
+  <button onclick="startAnimation()">Почати анімацію</button>
+  <canvas id="myCanvas" width="500" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    let circles = [];
+    let image;
+
+    function startAnimation() {
+      const circleCountInput = document.getElementById('circleCount');
+      const circleSpeedInput = document.getElementById('circleSpeed');
+
+      const count = parseInt(circleCountInput.value, 10);
+      const speed = parseFloat(circleSpeedInput.value);
+
+      circles = [];
+
+      for (let i = 0; i < count; i++) {
+        circles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: 20,
+          speedX: speed * (Math.random() - 0.5),
+          speedY: speed * (Math.random() - 0.5),
+          color: getRandomColor(),
+        });
+      }
+
+      if (!image) {
+        image = new Image();
+        image.src = 'Bill.png';
+        image.width = 30;
+        image.height = 30;
+      }
+
+      image.onload = draw;
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      circles.forEach(circle => {
+        circle.x += circle.speedX;
+        circle.y += circle.speedY;
+
+        // Відталкування від стінок
+        if (circle.x - circle.radius < 0 || circle.x + circle.radius > canvas.width) {
+          circle.speedX *= -1;
+        }
+
+        if (circle.y - circle.radius < 0 || circle.y + circle.radius > canvas.height) {
+          circle.speedY *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(circle.x, circle.y, circle.radius, 0, Math.PI * 2);
+        ctx.fillStyle = circle.color;
+        ctx.fill();
+        ctx.closePath();
+
+        ctx.drawImage(image, circle.x - image.width / 2, circle.y - image.height / 2, image.width, image.height);
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+  </script>
+</body>
+</html>

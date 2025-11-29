@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="stopHello()" style="font-size:20px;">Зупинити</button>
+
+<h1>The Window Object</h1>
+<h2>The setInterval() Method</h2>
+
+<p id="demo" style="font-size:24px;"></p>
+
+<script>
+const element = document.getElementById("demo");
+
+// ТУТ МОЖНА ЗМІНИТИ ШВИДКІСТЬ
+let intervalId = setInterval(function() { 
+    element.innerHTML += "Hello ";
+}, 100);  // 300 мс — повільніше
+
+function stopHello() { 
+    clearInterval(intervalId); 
+}
+</script>
+
+</body>
+</html>

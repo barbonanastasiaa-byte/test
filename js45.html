@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Шахівниця 8x8</title>
+  <style>
+    body {
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    canvas {
+      border: 4px solid white;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="chessCanvas" width="400" height="400"></canvas>
+  <script>
+    const canvas = document.getElementById("chessCanvas");
+    const ctx = canvas.getContext("2d");
+    const size = 8;              
+    const cellSize = 50;
+    let whiteCount = 0;
+    let blackCount = 0;
+    for (let row = 0; row < size; row++) {
+      for (let col = 0; col < size; col++) {
+        if ((row + col) % 2 === 0) {
+          ctx.fillStyle = "#ffffff"; 
+          whiteCount++;
+        } else {
+          ctx.fillStyle = "#000000"; 
+          blackCount++;
+        }
+        ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+      }
+    }
+    console.log("Білих клітинок:", whiteCount);
+    console.log("Чорних клітинок:", blackCount);
+  </script>
+</body>
+</html>

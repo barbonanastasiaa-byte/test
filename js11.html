@@ -1,0 +1,79 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<!-- Шрифт --> 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet"> 
+ 
+<style> 
+  body { 
+    background-color: #b8ffe3; /* м’ятний фон */ 
+    font-family: 'Poppins', sans-serif; 
+  } 
+ 
+  #demo { 
+    font-size: 2.5rem; 
+    color: #003cff; /* синій шрифт */ 
+    margin-top: 20px; 
+  } 
+ 
+  h1 { 
+    color: #003cff; 
+  } 
+ 
+  /* кнопка зверху */ 
+  #stopBtn { 
+    padding: 12px 30px; 
+    background-color: #ff4d6d; 
+    color: white; 
+    border: none; 
+    border-radius: 10px; 
+    font-size: 1.1rem; 
+    cursor: pointer; 
+    margin-bottom: 20px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    transition: 0.2s; 
+  } 
+ 
+  #stopBtn:hover { 
+    background-color: #ff3358; 
+    transform: translateY(-3px); 
+  } 
+ 
+  #stopBtn:active { 
+    transform: translateY(1px); 
+  } 
+</style> 
+</head> 
+ 
+<body> 
+ 
+<button id="stopBtn" onclick="stopCounter()">Стоп</button> 
+ 
+<h1>Лічильник до 1000</h1> 
+<p id="demo"></p> 
+ 
+<script> 
+let number = 1; 
+const element = document.getElementById("demo"); 
+ 
+// дуже швидко (30 мс) 
+let intervalId = setInterval(function() { 
+ 
+    element.innerHTML += number + " "; 
+ 
+    if (number === 1000) { 
+        clearInterval(intervalId); // авто-стоп на 1000 
+    } 
+ 
+    number++; 
+ 
+}, 30); 
+ 
+// кнопка "Стоп" 
+function stopCounter() { 
+    clearInterval(intervalId); 
+} 
+</script> 
+ 
+</body> 
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <style>
+        canvas {
+            border: 2px solid brown;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="myCanvas" width="500" height="500"></canvas>
+
+    <script>
+        window.onload = function() {
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+
+            let circles = [
+                { x: 50, y: 50, radius: 30, color: "red" },
+                { x: 100, y: 150, radius: 50, color: "blue" },
+                { x: 200, y: 100, radius: 40, color: "green" },
+                { x: 300, y: 200, radius: 20, color: "orange" }
+            ];
+
+            circles.forEach(function(circle) {
+                ctx.beginPath();
+                ctx.arc(circle.x, circle.y, circle.radius, 0, 2 * Math.PI);
+                ctx.fillStyle = circle.color;
+                ctx.fill();
+                ctx.closePath();
+            });
+        };
+        window.onload = function() {
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+
+            let circles = [
+                { x: 50, y: 50, radius: 30, color: "red", dx: 2, dy: 1 },
+                { x: 100, y: 150, radius: 50, color: "blue", dx: -1, dy: 1 },
+                { x: 200, y: 100, radius: 40, color: "green", dx: -2, dy: -1 },
+                { x: 300, y: 200, radius: 20, color: "orange", dx: 1, dy: -2 }
+            ];
+
+            function drawCircles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height); 
+
+                circles.forEach(function(circle) {
+                    circle.x += circle.dx;
+                    circle.y += circle.dy;
+
+                    
+                    if (circle.x > canvas.width || circle.x < 0) {
+                        circle.dx *= -1;
+                    }
+                    if (circle.y > canvas.height || circle.y < 0) {
+                        circle.dy *= -1;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(circle.x, circle.y, circle.radius, 0, 2 * Math.PI);
+                    ctx.fillStyle = circle.color;
+                    ctx.fill();
+                    ctx.closePath();
+                });
+            }
+
+            setInterval(drawCircles, 10); 
+        };
+    </script>
+
+
+</body></html>
